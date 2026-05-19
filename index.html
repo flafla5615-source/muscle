@@ -86,10 +86,11 @@
     }
     .trust-badge .icon { font-size: 1rem; }
     .hero-img {
-      background: linear-gradient(135deg, #fff3ed 0%, #ffe4d4 100%);
       border-radius: 20px; height: 380px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 5rem; gap: 0.5rem; position: relative; overflow: hidden;
+      position: relative; overflow: hidden;
+    }
+    .hero-img img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 20px;
     }
     .hero-img-label {
       position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
@@ -152,8 +153,16 @@
       height: 180px; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 0.6rem;
       border: 1px solid var(--border); font-size: 0.9rem; font-weight: 600;
+      overflow: hidden; position: relative;
     }
     .facility-card .facility-icon { font-size: 2.5rem; }
+    .facility-card.has-img { padding: 0; }
+    .facility-card.has-img img { width: 100%; height: 100%; object-fit: cover; }
+    .facility-card.has-img .facility-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.55); color: #fff;
+      font-size: 0.85rem; font-weight: 700; padding: 0.5rem; text-align: center;
+    }
 
     /* ──────────────── 7. 후기 ──────────────── */
     .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
@@ -165,11 +174,13 @@
     .review-text { font-size: 0.9rem; line-height: 1.7; margin-bottom: 1rem; }
     .review-author { display: flex; align-items: center; gap: 0.6rem; }
     .review-avatar {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 44px; height: 44px; border-radius: 50%;
       background: linear-gradient(135deg, #FF6B35, #e05520);
       display: flex; align-items: center; justify-content: center;
       color: #fff; font-size: 0.85rem; font-weight: 800;
+      overflow: hidden; flex-shrink: 0;
     }
+    .review-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .review-name { font-size: 0.85rem; font-weight: 700; }
     .review-meta { font-size: 0.75rem; color: var(--text-muted); }
 
@@ -372,8 +383,7 @@
       </div>
     </div>
     <div class="hero-img fade-in">
-      <span>🏋️</span>
-      <span style="font-size:2rem; opacity:.5">💪</span>
+      <img src="images/hero.jpg" alt="머슬팩토리 경상대점 헬스장 내부" />
       <div class="hero-img-label">경상대학교 정문 도보 1분</div>
     </div>
   </div>
@@ -472,14 +482,14 @@
       <h2 class="section-title fade-in">원하는 운동은 다 있습니다</h2>
       <p class="section-sub fade-in">웨이트부터 유산소, 샤워까지 한 번에.</p>
       <div class="facility-grid">
-        <div class="facility-card fade-in"><span class="facility-icon">🏋️</span>웨이트 존</div>
-        <div class="facility-card fade-in"><span class="facility-icon">🚴</span>유산소 존</div>
+        <div class="facility-card has-img fade-in"><img src="images/facility-weights.jpg" alt="웨이트 존" /><span class="facility-label">웨이트 존</span></div>
+        <div class="facility-card has-img fade-in"><img src="images/facility-cardio.jpg" alt="유산소 존" /><span class="facility-label">유산소 존</span></div>
+        <div class="facility-card has-img fade-in"><img src="images/facility-shower.jpg" alt="샤워실·락커" /><span class="facility-label">샤워실·락커</span></div>
         <div class="facility-card fade-in"><span class="facility-icon">🧘</span>스트레칭 존</div>
-        <div class="facility-card fade-in"><span class="facility-icon">🚿</span>샤워실</div>
-        <div class="facility-card fade-in"><span class="facility-icon">🔒</span>개인 락커</div>
         <div class="facility-card fade-in"><span class="facility-icon">🅿️</span>무료 주차</div>
         <div class="facility-card fade-in"><span class="facility-icon">💧</span>정수기</div>
         <div class="facility-card fade-in"><span class="facility-icon">🌡️</span>냉난방 완비</div>
+        <div class="facility-card fade-in"><span class="facility-icon">🔒</span>개인 락커</div>
       </div>
     </div>
   </section>
@@ -495,7 +505,7 @@
           <div class="review-stars">★★★★★</div>
           <p class="review-text">"PT 강매가 전혀 없어서 처음에 많이 놀랐어요. 그냥 혼자 조용히 운동할 수 있는 분위기가 너무 좋습니다. 3개월째 다니고 있어요!"</p>
           <div class="review-author">
-            <div class="review-avatar">김</div>
+            <div class="review-avatar"><img src="images/review-1.jpg" alt="김○○" /></div>
             <div>
               <div class="review-name">김○○ 님</div>
               <div class="review-meta">경상국립대 3학년 · 3개월째 회원</div>
@@ -506,7 +516,7 @@
           <div class="review-stars">★★★★★</div>
           <p class="review-text">"새벽에도 이용 가능하다는 게 정말 큰 장점이에요. 시험 기간에 스트레스 풀러 새벽 2시에 왔는데 다른 사람들도 있더라구요 ㅎㅎ"</p>
           <div class="review-author">
-            <div class="review-avatar">박</div>
+            <div class="review-avatar"><img src="images/review-2.jpg" alt="박○○" /></div>
             <div>
               <div class="review-name">박○○ 님</div>
               <div class="review-meta">직장인 · 6개월째 회원</div>
