@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>머슬팩토리 경상대점 — 초보자도 환영합니다</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f8f7f5;
+      --accent: #FF6B35;
+      --accent-dark: #e05520;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* ──────────────── 1. NAV ──────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo { font-size: 1.2rem; font-weight: 800; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: #fff; border: none; border-radius: 8px;
+      padding: 0.45rem 1rem; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--accent-dark); }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+    }
+
+    /* ──────────────── 2. HERO ──────────────── */
+    .hero {
+      max-width: 1100px; margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 2.5rem; } }
+    .hero-badge {
+      display: inline-block;
+      background: #fff3ed; color: var(--accent);
+      font-size: 0.8rem; font-weight: 700;
+      padding: 0.3rem 0.8rem; border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .hero-title { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; line-height: 1.2; margin-bottom: 1rem; }
+    .hero-title em { color: var(--accent); font-style: normal; }
+    .hero-sub { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.8rem; }
+    .hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 0.9rem 1.8rem; font-size: 1rem; font-weight: 800; cursor: pointer;
+      text-decoration: none; transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--text); border: 2px solid var(--border);
+      border-radius: 10px; padding: 0.9rem 1.8rem; font-size: 1rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; transition: border-color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .trust-badges { display: flex; gap: 1.2rem; margin-top: 1.8rem; flex-wrap: wrap; }
+    .trust-badge {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+    .trust-badge .icon { font-size: 1rem; }
+    .hero-img {
+      background: linear-gradient(135deg, #fff3ed 0%, #ffe4d4 100%);
+      border-radius: 20px; height: 380px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 5rem; gap: 0.5rem; position: relative; overflow: hidden;
+    }
+    .hero-img-label {
+      position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 700;
+      padding: 0.4rem 1rem; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* ──────────────── 3. TRUST BAR ──────────────── */
+    .trust-bar {
+      background: var(--text); color: #fff;
+      padding: 1.2rem 1.5rem;
+    }
+    .trust-bar-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;
+    }
+    .trust-stat { text-align: center; }
+    .trust-stat .num { font-size: 1.6rem; font-weight: 900; color: var(--accent); }
+    .trust-stat .label { font-size: 0.78rem; color: #d1d5db; margin-top: 0.1rem; }
+
+    /* ──────────────── SECTION WRAPPER ──────────────── */
+    section { padding: 4rem 1.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; background: #fff3ed; color: var(--accent);
+      font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 999px;
+      margin-bottom: 0.8rem;
+    }
+    .section-title { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 900; margin-bottom: 0.6rem; }
+    .section-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2.5rem; }
+
+    /* ──────────────── 4. 공감 ──────────────── */
+    .empathy-section { background: var(--bg-soft); }
+    .empathy-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+    .empathy-card {
+      background: #fff; border-radius: var(--radius); padding: 1.5rem;
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .empathy-card .emoji { font-size: 1.6rem; }
+    .empathy-card h3 { font-size: 0.95rem; font-weight: 700; }
+    .empathy-card p { font-size: 0.85rem; color: var(--text-muted); }
+    .empathy-card .answer { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+
+    /* ──────────────── 5. 장점 ──────────────── */
+    .advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .advantage-card {
+      border-radius: var(--radius); padding: 2rem 1.5rem;
+      border: 2px solid var(--border); transition: border-color .2s, box-shadow .2s;
+    }
+    .advantage-card:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(255,107,53,.12); }
+    .advantage-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .advantage-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 0.4rem; }
+    .advantage-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ──────────────── 6. 시설 ──────────────── */
+    .facility-section { background: var(--bg-soft); }
+    .facility-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .facility-card {
+      background: #fff; border-radius: var(--radius);
+      height: 180px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.6rem;
+      border: 1px solid var(--border); font-size: 0.9rem; font-weight: 600;
+    }
+    .facility-card .facility-icon { font-size: 2.5rem; }
+
+    /* ──────────────── 7. 후기 ──────────────── */
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .review-card {
+      background: var(--bg-soft); border-radius: var(--radius); padding: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .review-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 0.6rem; }
+    .review-text { font-size: 0.9rem; line-height: 1.7; margin-bottom: 1rem; }
+    .review-author { display: flex; align-items: center; gap: 0.6rem; }
+    .review-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #FF6B35, #e05520);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 0.85rem; font-weight: 800;
+    }
+    .review-name { font-size: 0.85rem; font-weight: 700; }
+    .review-meta { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ──────────────── 8. 체크리스트 ──────────────── */
+    .checklist-section { background: #fff3ed; }
+    .checklist-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .checklist-wrap { grid-template-columns: 1fr; } }
+    .check-item { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.5rem 0; }
+    .check-item .check-icon { color: var(--accent); font-size: 1.1rem; margin-top: 0.05rem; flex-shrink: 0; }
+    .check-item span { font-size: 0.9rem; font-weight: 600; }
+
+    /* ──────────────── 9. 이용 흐름 ──────────────── */
+    .flow-section { background: var(--bg-soft); }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; position: relative; }
+    .flow-step {
+      text-align: center; padding: 1.5rem 1rem; position: relative;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '→'; position: absolute; right: -0.5rem; top: 50%;
+      transform: translateY(-50%); font-size: 1.2rem; color: var(--accent);
+    }
+    @media (max-width: 600px) {
+      .flow-steps { grid-template-columns: 1fr; }
+      .flow-step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -0.8rem; transform: translateX(-50%); }
+    }
+    .flow-num {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 1.1rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 0.8rem;
+    }
+    .flow-step h3 { font-size: 0.9rem; font-weight: 800; margin-bottom: 0.3rem; }
+    .flow-step p { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ──────────────── 10. 약속 ──────────────── */
+    .promise-section {
+      background: var(--text); color: #fff; text-align: center;
+    }
+    .promise-section .section-title { color: #fff; }
+    .promise-section .section-sub { color: #9ca3af; }
+    .promise-list { display: flex; flex-direction: column; gap: 1rem; max-width: 540px; margin: 0 auto; }
+    .promise-item {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius); padding: 1.2rem 1.5rem;
+      display: flex; align-items: flex-start; gap: 1rem; text-align: left;
+    }
+    .promise-item .p-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .promise-item h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.2rem; }
+    .promise-item p { font-size: 0.82rem; color: #9ca3af; }
+
+    /* ──────────────── 11. FAQ ──────────────── */
+    .faq-list { max-width: 700px; display: flex; flex-direction: column; gap: 0.6rem; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .faq-question {
+      width: 100%; background: none; border: none; padding: 1.1rem 1.3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer; text-align: left;
+      color: var(--text); transition: background .15s;
+    }
+    .faq-question:hover { background: var(--bg-soft); }
+    .faq-chevron { font-size: 0.8rem; color: var(--text-muted); transition: transform .25s; flex-shrink: 0; margin-left: 0.5rem; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height .3s ease;
+      padding: 0 1.3rem; font-size: 0.88rem; color: var(--text-muted); line-height: 1.8;
+    }
+    .faq-answer-inner { padding-bottom: 1.2rem; }
+
+    /* ──────────────── 12. 가격 ──────────────── */
+    .pricing-section { background: var(--bg-soft); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+    .pricing-card {
+      background: #fff; border-radius: var(--radius); padding: 2rem 1.5rem;
+      border: 2px solid var(--border); position: relative; transition: border-color .2s;
+    }
+    .pricing-card.featured { border-color: var(--accent); }
+    .pricing-badge {
+      position: absolute; top: -0.8rem; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 800;
+      padding: 0.2rem 0.8rem; border-radius: 999px; white-space: nowrap;
+    }
+    .pricing-name { font-size: 0.9rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .pricing-price { font-size: 2rem; font-weight: 900; color: var(--text); margin-bottom: 0.2rem; }
+    .pricing-price span { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); }
+    .pricing-note { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .pricing-features li { font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+    .pricing-features li::before { content: '✓'; color: var(--accent); font-weight: 800; }
+
+    /* ──────────────── 13. 마지막 CTA ──────────────── */
+    .final-cta {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff; text-align: center; padding: 5rem 1.5rem;
+    }
+    .final-cta .section-title { color: #fff; margin-bottom: 0.6rem; }
+    .final-cta .section-sub { color: rgba(255,255,255,0.85); margin-bottom: 2rem; }
+    .final-cta .btn-white {
+      background: #fff; color: var(--accent); border: none; border-radius: 10px;
+      padding: 1rem 2.2rem; font-size: 1rem; font-weight: 900; cursor: pointer;
+      text-decoration: none; display: inline-block; transition: transform .15s;
+    }
+    .final-cta .btn-white:hover { transform: translateY(-2px); }
+
+    /* ──────────────── 14. MOBILE FLOATING BAR ──────────────── */
+    .floating-bar {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: #fff; border-top: 1px solid var(--border);
+      padding: 0.8rem 1.2rem;
+    }
+    .floating-bar.visible { display: flex; gap: 0.8rem; }
+    .floating-bar .fb-call {
+      flex: 1; background: var(--bg-soft); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.85rem; font-size: 0.9rem; font-weight: 700;
+      text-align: center; text-decoration: none;
+    }
+    .floating-bar .fb-primary {
+      flex: 2; background: var(--accent); color: #fff; border: none;
+      border-radius: 10px; padding: 0.85rem; font-size: 0.9rem; font-weight: 800;
+      text-align: center; text-decoration: none; cursor: pointer;
+    }
+    @media (max-width: 760px) { .floating-bar { display: flex; } .floating-bar.hidden { display: none; } }
+
+    /* ──────────────── 15. 연락 ──────────────── */
+    .contact-section { background: var(--bg-soft); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+    @media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 0.8rem; }
+    .contact-item .c-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .contact-item h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .contact-item p { font-size: 0.85rem; color: var(--text-muted); }
+    .contact-form { display: flex; flex-direction: column; gap: 0.8rem; }
+    .contact-form input, .contact-form textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.8rem 1rem; font-size: 0.9rem; outline: none;
+      transition: border-color .2s; font-family: inherit; background: #fff;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+    .contact-form textarea { resize: vertical; min-height: 100px; }
+    .contact-form button {
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 0.9rem; font-size: 1rem; font-weight: 800; cursor: pointer;
+      transition: background .2s;
+    }
+    .contact-form button:hover { background: var(--accent-dark); }
+
+    /* ──────────────── 16. FOOTER ──────────────── */
+    .footer { background: var(--text); color: #9ca3af; padding: 2.5rem 1.5rem; font-size: 0.82rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+    .footer-brand .f-logo { font-size: 1.1rem; font-weight: 900; color: #fff; margin-bottom: 0.4rem; }
+    .footer-brand .f-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-links a { color: #9ca3af; text-decoration: none; }
+    .footer-links a:hover { color: #fff; }
+
+    /* ──────────────── FADE IN ──────────────── */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">머슬<span>팩토리</span> 경상대점</a>
+      <ul class="nav-links">
+        <li><a href="#advantages">특징</a></li>
+        <li><a href="#facility">시설</a></li>
+        <li><a href="#reviews">후기</a></li>
+        <li><a href="#pricing">가격</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">무료 상담</a>
+    </div>
+  </nav>
+
+  <!-- 2. HERO -->
+  <div class="hero">
+    <div class="hero-content fade-in">
+      <span class="hero-badge">경남대학교 바로 앞 · 24시간 운영</span>
+      <h1 class="hero-title">
+        운동 처음이어도<br>
+        <em>괜찮습니다.</em>
+      </h1>
+      <p class="hero-sub">
+        PT 강매 없이, 눈치 없이, 내 페이스대로.<br>
+        머슬팩토리는 초보자를 진심으로 환영합니다.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">지금 무료 상담받기</a>
+        <a href="#pricing" class="btn-ghost">가격 확인하기</a>
+      </div>
+      <div class="trust-badges">
+        <div class="trust-badge"><span class="icon">✅</span> PT 강매 없음</div>
+        <div class="trust-badge"><span class="icon">🕐</span> 24시간 이용</div>
+        <div class="trust-badge"><span class="icon">👟</span> 초보자 환영</div>
+      </div>
+    </div>
+    <div class="hero-img fade-in">
+      <span>🏋️</span>
+      <span style="font-size:2rem; opacity:.5">💪</span>
+      <div class="hero-img-label">경상대학교 정문 도보 1분</div>
+    </div>
+  </div>
+
+  <!-- 3. TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-stat"><div class="num">2,400+</div><div class="label">누적 회원 수</div></div>
+      <div class="trust-stat"><div class="num">7년</div><div class="label">운영 경력</div></div>
+      <div class="trust-stat"><div class="num">24시간</div><div class="label">365일 이용 가능</div></div>
+      <div class="trust-stat"><div class="num">4.9★</div><div class="label">구글 평점</div></div>
+      <div class="trust-stat"><div class="num">0원</div><div class="label">PT 강매</div></div>
+    </div>
+  </div>
+
+  <!-- 4. 공감 -->
+  <section class="empathy-section">
+    <div class="section-inner">
+      <span class="section-tag">이런 걱정 되시나요?</span>
+      <h2 class="section-title fade-in">헬스장이 두려운 이유, 알고 있습니다</h2>
+      <p class="section-sub fade-in">처음 헬스장에 가는 게 두려운 건 당신만이 아닙니다.</p>
+      <div class="empathy-cards">
+        <div class="empathy-card fade-in">
+          <span class="emoji">😰</span>
+          <h3>"기구 사용법을 몰라서 창피할 것 같아요"</h3>
+          <p>처음엔 아무도 모릅니다. 스태프가 친절하게 알려드립니다.</p>
+          <div class="answer">→ 첫 방문 시 기구 투어 무료 제공</div>
+        </div>
+        <div class="empathy-card fade-in">
+          <span class="emoji">💸</span>
+          <h3>"PT를 강요받을까봐 겁나요"</h3>
+          <p>저희는 절대 PT를 권유하지 않습니다. 원하실 때만 문의해 주세요.</p>
+          <div class="answer">→ PT 강매 없음 보장</div>
+        </div>
+        <div class="empathy-card fade-in">
+          <span class="emoji">👀</span>
+          <h3>"몸이 안 좋아서 사람들 눈치가 보여요"</h3>
+          <p>모두가 처음엔 그랬습니다. 여기선 누구도 당신을 판단하지 않아요.</p>
+          <div class="answer">→ 편안하고 배려하는 분위기</div>
+        </div>
+        <div class="empathy-card fade-in">
+          <span class="emoji">⏰</span>
+          <h3>"스케줄이 불규칙해서 언제 갈지 모르겠어요"</h3>
+          <p>새벽 2시도, 밤 11시도 괜찮습니다. 언제나 열려있습니다.</p>
+          <div class="answer">→ 24시간 365일 운영</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 장점 -->
+  <section id="advantages">
+    <div class="section-inner">
+      <span class="section-tag">머슬팩토리만의 차이</span>
+      <h2 class="section-title fade-in">왜 경상대 주변에서 여기가 최선인가요?</h2>
+      <p class="section-sub fade-in">초보자를 위해 설계된 공간, 가격, 문화.</p>
+      <div class="advantages-grid">
+        <div class="advantage-card fade-in">
+          <div class="advantage-icon">🏠</div>
+          <h3>쾌적한 공간</h3>
+          <p>300평 규모의 넓은 공간으로 기다림 없이 원하는 기구를 바로 사용할 수 있습니다.</p>
+        </div>
+        <div class="advantage-card fade-in">
+          <div class="advantage-icon">🕐</div>
+          <h3>24시간 운영</h3>
+          <p>공강 시간, 새벽, 주말 상관없이 언제든 이용 가능합니다.</p>
+        </div>
+        <div class="advantage-card fade-in">
+          <div class="advantage-icon">💰</div>
+          <h3>합리적인 가격</h3>
+          <p>학생 할인 제도로 부담 없이 시작할 수 있습니다. 숨겨진 비용 없음.</p>
+        </div>
+        <div class="advantage-card fade-in">
+          <div class="advantage-icon">👋</div>
+          <h3>친절한 스태프</h3>
+          <p>강매 없는 진심 어린 안내. 궁금한 것은 언제든 물어보세요.</p>
+        </div>
+        <div class="advantage-card fade-in">
+          <div class="advantage-icon">🚿</div>
+          <h3>깨끗한 시설</h3>
+          <p>매일 꼼꼼히 청소하는 샤워실과 락커. 위생은 기본입니다.</p>
+        </div>
+        <div class="advantage-card fade-in">
+          <div class="advantage-icon">📍</div>
+          <h3>최고의 접근성</h3>
+          <p>경상대학교 정문에서 도보 1분. 수업 끝나고 바로 올 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 시설 -->
+  <section id="facility" class="facility-section">
+    <div class="section-inner">
+      <span class="section-tag">시설 안내</span>
+      <h2 class="section-title fade-in">원하는 운동은 다 있습니다</h2>
+      <p class="section-sub fade-in">웨이트부터 유산소, 샤워까지 한 번에.</p>
+      <div class="facility-grid">
+        <div class="facility-card fade-in"><span class="facility-icon">🏋️</span>웨이트 존</div>
+        <div class="facility-card fade-in"><span class="facility-icon">🚴</span>유산소 존</div>
+        <div class="facility-card fade-in"><span class="facility-icon">🧘</span>스트레칭 존</div>
+        <div class="facility-card fade-in"><span class="facility-icon">🚿</span>샤워실</div>
+        <div class="facility-card fade-in"><span class="facility-icon">🔒</span>개인 락커</div>
+        <div class="facility-card fade-in"><span class="facility-icon">🅿️</span>무료 주차</div>
+        <div class="facility-card fade-in"><span class="facility-icon">💧</span>정수기</div>
+        <div class="facility-card fade-in"><span class="facility-icon">🌡️</span>냉난방 완비</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 후기 -->
+  <section id="reviews">
+    <div class="section-inner">
+      <span class="section-tag">회원 후기</span>
+      <h2 class="section-title fade-in">실제 회원들의 이야기</h2>
+      <p class="section-sub fade-in">처음엔 모두가 저처럼 망설였습니다.</p>
+      <div class="reviews-grid">
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"PT 강매가 전혀 없어서 처음에 많이 놀랐어요. 그냥 혼자 조용히 운동할 수 있는 분위기가 너무 좋습니다. 3개월째 다니고 있어요!"</p>
+          <div class="review-author">
+            <div class="review-avatar">김</div>
+            <div>
+              <div class="review-name">김○○ 님</div>
+              <div class="review-meta">경상국립대 3학년 · 3개월째 회원</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"새벽에도 이용 가능하다는 게 정말 큰 장점이에요. 시험 기간에 스트레스 풀러 새벽 2시에 왔는데 다른 사람들도 있더라구요 ㅎㅎ"</p>
+          <div class="review-author">
+            <div class="review-avatar">박</div>
+            <div>
+              <div class="review-name">박○○ 님</div>
+              <div class="review-meta">직장인 · 6개월째 회원</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"처음 왔을 때 기구 사용법을 모른다고 했더니 스태프 분이 친절하게 다 알려주셨어요. 헬린이도 충분히 다닐 수 있는 곳입니다!"</p>
+          <div class="review-author">
+            <div class="review-avatar">이</div>
+            <div>
+              <div class="review-name">이○○ 님</div>
+              <div class="review-meta">헬스 입문자 · 2개월째 회원</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 체크리스트 -->
+  <section class="checklist-section">
+    <div class="section-inner">
+      <span class="section-tag">머슬팩토리가 맞는 분</span>
+      <h2 class="section-title fade-in">이런 분께 딱 맞습니다</h2>
+      <p class="section-sub fade-in">해당되는 항목이 하나라도 있다면, 여기가 답입니다.</p>
+      <div class="checklist-wrap">
+        <div class="check-item fade-in"><span class="check-icon">✓</span><span>헬스장이 처음이라 두려운 분</span></div>
+        <div class="check-item fade-in"><span class="check-icon">✓</span><span>PT 강매 없이 혼자 운동하고 싶은 분</span></div>
+        <div class="check-item fade-in"><span class="check-icon">✓</span><span>불규칙한 스케줄로 24시간 운영이 필요한 분</span></div>
+        <div class="check-item fade-in"><span class="check-icon">✓</span><span>학교·직장 근처에서 편하게 다니고 싶은 분</span></div>
+        <div class="check-item fade-in"><span class="check-icon">✓</span><span>합리적인 가격으로 장기적으로 운동하고 싶은 분</span></div>
+        <div class="check-item fade-in"><span class="check-icon">✓</span><span>깨끗하고 쾌적한 환경에서 운동하고 싶은 분</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 이용 흐름 -->
+  <section class="flow-section">
+    <div class="section-inner">
+      <span class="section-tag">이용 방법</span>
+      <h2 class="section-title fade-in">딱 5단계, 정말 간단합니다</h2>
+      <p class="section-sub fade-in">복잡한 절차 없이 바로 시작할 수 있어요.</p>
+      <div class="flow-steps">
+        <div class="flow-step fade-in">
+          <div class="flow-num">1</div>
+          <h3>문의 / 방문</h3>
+          <p>전화 또는 직접 방문</p>
+        </div>
+        <div class="flow-step fade-in">
+          <div class="flow-num">2</div>
+          <h3>시설 투어</h3>
+          <p>5분 무료 안내</p>
+        </div>
+        <div class="flow-step fade-in">
+          <div class="flow-num">3</div>
+          <h3>등록</h3>
+          <p>원하는 기간 선택</p>
+        </div>
+        <div class="flow-step fade-in">
+          <div class="flow-num">4</div>
+          <h3>기구 설명</h3>
+          <p>처음이라면 안내 제공</p>
+        </div>
+        <div class="flow-step fade-in">
+          <div class="flow-num">5</div>
+          <h3>운동 시작!</h3>
+          <p>오늘부터 새로운 습관</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 약속 -->
+  <section class="promise-section">
+    <div class="section-inner" style="text-align:center">
+      <span class="section-tag" style="background:rgba(255,107,53,.2); color:#FF6B35">저희의 약속</span>
+      <h2 class="section-title fade-in">불안을 없애드리겠습니다</h2>
+      <p class="section-sub fade-in">약속을 지키지 않으면 전액 환불해 드립니다.</p>
+      <div class="promise-list">
+        <div class="promise-item fade-in">
+          <span class="p-icon">🚫</span>
+          <div><h3>PT 강매 절대 없음</h3><p>직원이 먼저 PT를 권유하는 일은 없습니다. 원하실 때만 문의해 주세요.</p></div>
+        </div>
+        <div class="promise-item fade-in">
+          <span class="p-icon">🧹</span>
+          <div><h3>매일 청결 유지</h3><p>매일 아침 전 시설을 꼼꼼히 청소합니다. 항상 쾌적한 환경을 제공합니다.</p></div>
+        </div>
+        <div class="promise-item fade-in">
+          <span class="p-icon">🤝</span>
+          <div><h3>모든 질문에 친절히 답변</h3><p>어떤 사소한 질문도 무시하지 않습니다. 언제든 편하게 물어봐 주세요.</p></div>
+        </div>
+        <div class="promise-item fade-in">
+          <span class="p-icon">⏰</span>
+          <div><h3>진짜 24시간 운영</h3><p>명절도, 새벽도 예외 없습니다. 연중무휴 365일 열려있습니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FAQ -->
+  <section id="faq">
+    <div class="section-inner">
+      <span class="section-tag">자주 묻는 질문</span>
+      <h2 class="section-title fade-in">궁금한 점이 있으신가요?</h2>
+      <p class="section-sub fade-in">가장 많이 받는 질문들을 모았습니다.</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">처음인데 정말 기구 사용법을 알려주나요? <span class="faq-chevron">▼</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">네, 처음 등록하시는 분께는 기본 기구 사용 방법을 무료로 안내해 드립니다. 운동 경험이 전혀 없어도 걱정하지 않으셔도 됩니다.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">등록하면 PT를 꼭 받아야 하나요? <span class="faq-chevron">▼</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">전혀 아닙니다. PT는 원하시는 분만 별도로 신청하시면 됩니다. 헬스 회원권과 PT는 완전히 분리되어 있으며, 직원이 먼저 권유하는 일은 절대 없습니다.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">환불 정책은 어떻게 되나요? <span class="faq-chevron">▼</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">소비자보호법에 따라 잔여 기간에 대해 환불해 드립니다. 자세한 내용은 등록 시 안내해 드립니다.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">주차는 가능한가요? <span class="faq-chevron">▼</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">네, 건물 내 주차장을 무료로 이용하실 수 있습니다. 주차 공간이 부족할 경우 근처 공용 주차장 이용을 안내해 드립니다.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">샤워시설은 있나요? <span class="faq-chevron">▼</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">남녀 구분된 샤워실과 개인 락커를 이용하실 수 있습니다. 수건과 샴푸 등 용품은 개인지참이 필요합니다.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">학생 할인이 있나요? <span class="faq-chevron">▼</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">네, 경상국립대학교 학생증 제시 시 학생 할인을 적용해 드립니다. 자세한 할인율은 가격 안내 섹션 또는 문의를 통해 확인하세요.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. 가격 -->
+  <section id="pricing" class="pricing-section">
+    <div class="section-inner">
+      <span class="section-tag">이용 가격</span>
+      <h2 class="section-title fade-in">부담 없이 시작하세요</h2>
+      <p class="section-sub fade-in">숨겨진 비용 없이 투명하게 공개합니다.</p>
+      <div class="pricing-grid">
+        <div class="pricing-card fade-in">
+          <div class="pricing-name">1개월</div>
+          <div class="pricing-price">5만<span>원</span></div>
+          <div class="pricing-note">일 환산 약 1,600원</div>
+          <ul class="pricing-features">
+            <li>24시간 이용</li>
+            <li>샤워실 이용</li>
+            <li>락커 이용</li>
+            <li>기구 투어 포함</li>
+          </ul>
+        </div>
+        <div class="pricing-card featured fade-in">
+          <div class="pricing-badge">가장 인기</div>
+          <div class="pricing-name">3개월</div>
+          <div class="pricing-price">12만<span>원</span></div>
+          <div class="pricing-note">1개월 대비 20% 절약</div>
+          <ul class="pricing-features">
+            <li>24시간 이용</li>
+            <li>샤워실 이용</li>
+            <li>락커 이용</li>
+            <li>기구 투어 포함</li>
+          </ul>
+        </div>
+        <div class="pricing-card fade-in">
+          <div class="pricing-name">6개월</div>
+          <div class="pricing-price">20만<span>원</span></div>
+          <div class="pricing-note">1개월 대비 33% 절약</div>
+          <ul class="pricing-features">
+            <li>24시간 이용</li>
+            <li>샤워실 이용</li>
+            <li>락커 이용</li>
+            <li>기구 투어 포함</li>
+          </ul>
+        </div>
+        <div class="pricing-card fade-in">
+          <div class="pricing-name">1년</div>
+          <div class="pricing-price">35만<span>원</span></div>
+          <div class="pricing-note">1개월 대비 42% 절약</div>
+          <ul class="pricing-features">
+            <li>24시간 이용</li>
+            <li>샤워실 이용</li>
+            <li>락커 이용</li>
+            <li>기구 투어 포함</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:1.2rem; font-size:0.8rem; color:var(--text-muted)">* 학생증 제시 시 추가 할인 적용 · 가격은 현장 등록 기준이며 변동될 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- 13. 마지막 CTA -->
+  <div class="final-cta">
+    <div class="section-inner">
+      <h2 class="section-title fade-in">오늘이 딱 좋은 날입니다</h2>
+      <p class="section-sub fade-in">망설이는 지금 이 순간, 딱 한 번만 용기 내보세요.<br>첫 방문은 항상 어렵지만, 그 후엔 습관이 됩니다.</p>
+      <a href="#contact" class="btn-white">지금 바로 무료 상담받기 →</a>
+    </div>
+  </div>
+
+  <!-- 14. MOBILE FLOATING BAR (hidden by JS near contact section) -->
+  <div class="floating-bar visible" id="floatingBar">
+    <a href="tel:055-000-0000" class="fb-call">📞 전화 상담</a>
+    <a href="#contact" class="fb-primary">무료 상담 신청하기</a>
+  </div>
+
+  <!-- 15. 연락 -->
+  <section id="contact" class="contact-section">
+    <div class="section-inner">
+      <span class="section-tag">문의 및 상담</span>
+      <h2 class="section-title fade-in">언제든지 연락주세요</h2>
+      <p class="section-sub fade-in">사소한 질문도 환영합니다. 부담 없이 물어봐 주세요.</p>
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <div class="contact-item">
+            <span class="c-icon">📍</span>
+            <div><h4>주소</h4><p>경남 진주시 경상대학교 정문 인근<br>(정확한 주소는 문의 시 안내)</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="c-icon">📞</span>
+            <div><h4>전화</h4><p>055-000-0000<br>24시간 문자 수신 가능</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="c-icon">🕐</span>
+            <div><h4>운영시간</h4><p>24시간 · 365일<br>직원 상주 시간 09:00 – 22:00</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="c-icon">💬</span>
+            <div><h4>카카오톡</h4><p>카카오 채널 '머슬팩토리 경상대점'<br>빠른 답변 보장</p></div>
+          </div>
+        </div>
+        <form class="contact-form fade-in" onsubmit="handleFormSubmit(event)">
+          <input type="text" placeholder="이름" required />
+          <input type="tel" placeholder="연락처 (010-0000-0000)" required />
+          <textarea placeholder="궁금한 점이나 방문 희망 시간을 적어주세요."></textarea>
+          <button type="submit">무료 상담 신청하기</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="f-logo">머슬<span>팩토리</span> 경상대점</div>
+        <div>© 2025 머슬팩토리 경상대점. All rights reserved.</div>
+        <div style="margin-top:.3rem">사업자등록번호 000-00-00000</div>
+      </div>
+      <div class="footer-links">
+        <a href="#advantages">특징</a>
+        <a href="#facility">시설</a>
+        <a href="#reviews">후기</a>
+        <a href="#pricing">가격</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">문의</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // IntersectionObserver fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // FAQ accordion (scrollHeight method)
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item.open').forEach(open => {
+          open.classList.remove('open');
+          open.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // Mobile floating bar: hide when contact section is visible
+    const contactSection = document.getElementById('contact');
+    const floatingBar = document.getElementById('floatingBar');
+
+    const floatObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          floatingBar.classList.add('hidden');
+          floatingBar.classList.remove('visible');
+        } else {
+          floatingBar.classList.remove('hidden');
+          floatingBar.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    floatObserver.observe(contactSection);
+
+    // Form submit handler
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = '✅ 신청 완료! 곧 연락드리겠습니다.';
+      btn.style.background = '#16a34a';
+      btn.disabled = true;
+    }
+  </script>
+</body>
+</html>
